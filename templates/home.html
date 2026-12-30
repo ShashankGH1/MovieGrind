@@ -6,14 +6,14 @@
 </head>
 <body>
     <div class="container">
-        {% include "chat.html" %}
-        {% include "refresh.html" %}
         <div class="navbar">
             <h1 class="un">
                 <a class="lblink" target="_blank" rel="noopener noreferrer" href="https://letterboxd.com/{{ username }}/">{{username}}</a>
             </h1>
             <h1 class="title">{{title}}</h1>
+            <button id="chat-open">Ask AI</button>
         </div>
+        {% include "refresh.html" %}
         <div class="linktable">
             <table>
                 <tr>
@@ -27,5 +27,6 @@
             </table>
         </div>
     </div>
+    {% include "chat.html" %}
 </body>
 </html>

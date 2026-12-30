@@ -9,7 +9,9 @@ body{
     grid-template-columns: 1fr 1fr 1fr;
     align-items: center;
     width: 100%;
-    border: 1px solid white;
+    border: 5px solid teal;
+    border-radius: 20px;
+    margin-bottom: 40px;
 }
 .navbar .un{
     text-align: center;
@@ -25,8 +27,9 @@ body{
     text-align: center;
 }
 .linktable{
-    border: 1px solid white;
-    margin-top: 70px;
+    border: 5px solid teal;
+    border-radius: 20px;
+    margin-top: 40px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -35,8 +38,6 @@ table{
     border-spacing: 50px;
 }
 td{
-    color: white;
-    border: 2px solid white;
     font-size: 35px;
     width: 500px;
     height: 100px;
@@ -49,4 +50,13 @@ td{
     color: inherit;
     align-items: center;
     justify-content: center;
+    background-color: transparent;
+    border: 5px solid green;
+    border-radius: 20px;
+    color: white;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.cell-link:hover {
+    background-color: lightblue;
+    color: black;
 }
