@@ -1,0 +1,28 @@
+*number of movies
+*per year
+*unique years
+*per director
+*by runtime, highest, lowest, avg, total
+*number of self rated, self liked
+*avg self rating
+*by studios, highest
+*by countries, highest
+*by genres
+*by avgrating, hightest, lowest, avg
+avgrating per year
+*by nratings, highest, lowest
+*by fivestars, hightest, lowest
+*by watches, highest, lowest
+*by likes, highest, lowest
+
+graphs
+
+number per year
+avg rating per year
+by genre
+by director
+by studio
+by country
+per avg rating
+per watches
+per likes

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>Likes</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='favourites.css')}}">
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <h1 class="un">
+                <a class="lblink" target="_blank" rel="noopener noreferrer" href="https://letterboxd.com/ralyken/">{{username}}</a>
+            </h1>
+            <h1 class="title">{{title}}</h1>
+            <h1 class="homelink"><a class="home" href="http://127.0.0.1:5000/">HomePage</a></h1>
+        </div>
+        <div class="data">
+            {% for m in df %}
+            <div class="first">
+                <h1 class="name"><a href="{{m['Link']}}" style="text-decoration: none; color: inherit;" target="_blank">{{m['Name']}}</a></h1>
+                <h3 class="yd">
+                    <span style="color: white;">{{m['Year']}}</span> Directed by <span style="color: white;">{{ m['Directors'] | join(', ')}}</span>
+                </h3>
+                <h4 class="synopsis">{{m['Synopsis']}}</h4>
+                <h4 class="desc">{{m['Description']}}</h4>
+            </div>
+            <div class="second">
+                <div class="second1">
+                    <h2 style="color: lightgreen;">{{"{:.2f}".format(m['AvgRating'])}}</h2>
+                    <h3>Your Rating: {{m['SelfRating']}}</h3>
+                    <h3>{{m['Runtime']}} mins</h3>
+                    <h3 style="color: lightslategrey; margin-bottom: 0px;">{{m['Language']}}</h3>
+                    <h3 style="color: lightslategrey; margin-top: 0px;">{{m['Countries'] | join(', ')}}</h3>
+                </div>
+                <div class="second2">
+                    <h3>{{m['Genres'] | join(', ')}}</h3>
+                </div>
+                <div class="second3">
+                    <h3>{{"{:,}".format(m['Watches'])}} <span style="color: lightslategray;">Watches</span></h3>
+                    <h3>{{"{:,}".format(m['Likes'])}} <span style="color: lightslategray;">Likes</span></h3>
+                    <h3>{{"{:,}".format(m['nRatings'])}} <span style="color: lightslategray;">Ratings</span></h3>
+                    <h3>{{"{:,}".format(m['FiveStars'])}} <span style="color: lightslategray;">5-Stars</span></h3>
+                </div>
+                <div class="second4">
+                    <h4>{{m['Studios'] | join(', ')}}</h3>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

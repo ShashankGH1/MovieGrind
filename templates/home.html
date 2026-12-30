@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>MovieGrind</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+    <div class="container">
+        {% include "chat.html" %}
+        {% include "refresh.html" %}
+        <div class="navbar">
+            <h1 class="un">
+                <a class="lblink" target="_blank" rel="noopener noreferrer" href="https://letterboxd.com/{{ username }}/">{{username}}</a>
+            </h1>
+            <h1 class="title">{{title}}</h1>
+        </div>
+        <div class="linktable">
+            <table>
+                <tr>
+                    <td><a class="cell-link" href="http://127.0.0.1:5000/list">Complete List</a></td>
+                    <td><a class="cell-link" href="http://127.0.0.1:5000/stats">All Statistics</a></td>
+                </tr>
+                <tr>
+                    <td><a class="cell-link" href="http://127.0.0.1:5000/favourites">Favourite Movies</a></td>
+                    <td><a class="cell-link" href="http://127.0.0.1:5000/likes">Liked Movies</a></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

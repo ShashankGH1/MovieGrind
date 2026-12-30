@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="UTF-8">
+    <title>Complete List</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='list.css')}}">
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <h1 class="un">
+                <a class="lblink" target="_blank" rel="noopener noreferrer" href="https://letterboxd.com/{{ username }}/">{{username}}</a>
+            </h1>
+            <h1 class="title">{{title}}</h1>
+            <h1 class="homelink"><a class="home" href="{{url_for('home_page')}}">HomePage</a></h1>
+        </div>
+
+        {% set sort_options = [
+            ('Year', 'Release date'),
+            ('Name', 'Name'),
+            ('AvgRating', 'Average rating'),
+        ] %}
+        <div class="sort-bar">
+            <span class="sort-label">SORT BY:</span>
+            {% for key, label in sort_options %}
+                {% set is_active = (sort == key) %}
+                {% set next_order = ('desc' if order == 'asc' else 'asc') if is_active else None %}
+                <a href="{{ url_for('list_page', sort=key, order=next_order, q=q or None) }}" class="sort-btn {{ 'active' if is_active }}">
+                    {{ label }}<span class="sort-arrow">{% if is_active %} {{ '↑' if order == 'asc' else '↓' }}{% endif %}</span>
+                </a>
+            {% endfor %}
+            <form method="get" action="{{ url_for('list_page') }}" class="search-form">
+                {% if q %}
+                <a href="{{ url_for('list_page', sort=sort, order=order) }}" class="page-btn">Clear</a>
+                {% endif %}
+                <input type="hidden" name="sort" value="{{ sort }}">
+                <input type="hidden" name="order" value="{{ order }}">
+                <input type="search" name="q" value="{{ q }}" placeholder="Search movies..." class="search-input">
+                <button type="submit" class="search-btn">Search</button>
+            </form>
+        </div>
+
+        <div class="data">
+            {% for m in df %}
+            <div class="first">
+                <h1 class="name"><a href="{{m['Link']}}" style="text-decoration: none; color: inherit;" target="_blank">{{m['Name']}}</a></h1>
+                <h3 class="yd">
+                    <span style="color: white;">{{m['Year'] or '----'}}</span> Directed by <span style="color: white;">{{ (m['Directors'] or []) | join(', ')}}</span>
+                </h3>
+                <h4 class="synopsis">{{m['Synopsis'] or ''}}</h4>
+                <h4 class="desc">{{m['Description'] or ''}}</h4>
+            </div>
+            <div class="second">
+                <div class="second1">
+                    <h2 style="color: lightgreen;">{{m['AvgRating']|num(2)}}</h2>
+                    <h3>Your Rating: {{m['SelfRating']}}</h3>
+                    <h3>{{m['Runtime']|num}} mins</h3>
+                    <h3 style="color: lightslategrey; margin-bottom: 0px;">{{m['Language']}}</h3>
+                    <h3 style="color: lightslategrey; margin-top: 0px;">{{m['Countries'] | join(', ')}}</h3>
+                </div>
+                <div class="second2">
+                    <h3>{{(m['Genres'] or []) | join(', ')}}</h3>
+                </div>
+                <div class="second3">
+                    <h3>{{m['Watches']|num}} <span style="color: lightslategray;">Watches</span></h3>
+                    <h3>{{m['Likes']|num}} <span style="color: lightslategray;">Likes</span></h3>
+                    <h3>{{m['nRatings']|num}} <span style="color: lightslategray;">Ratings</span></h3>
+                    <h3>{{m['FiveStars']|num}} <span style="color: lightslategray;">5-Stars</span></h3>
+                </div>
+                <div class="second4">
+                    <h4>{{(m['Studios'] or []) | join(', ')}}</h4>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="pagination">
+            {% if page > 1 %}
+            <a href="{{ url_for('list_page', page=1, sort=sort, order=order, q=q or None) }}" class="page-btn">First</a>
+            <a href="{{ url_for('list_page', page=page-1, sort=sort, order=order, q=q or None) }}" class="page-btn">Prev</a>
+            {% else %}
+            <span class="page-btn disabled" aria-disabled="true">First</span>
+            <span class="page-btn disabled" aria-disabled="true">Prev</span>
+            {% endif %}
+            <form method="get" action="{{ url_for('list_page') }}" class="page-jump">
+                <input type="hidden" name="sort" value="{{ sort }}">
+                <input type="hidden" name="order" value="{{ order }}">
+                {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+                <label for="page-input">Page</label>
+                <input id="page-input" type="number" name="page" value="{{ page }}" min="1" max="{{ total_pages }}">
+                <span>of {{ total_pages }}</span>
+            </form>
+            {% if page < total_pages %}
+            <a href="{{ url_for('list_page', page=page+1, sort=sort, order=order, q=q or None) }}" class="page-btn">Next</a>
+            <a href="{{ url_for('list_page', page=total_pages, sort=sort, order=order, q=q or None) }}" class="page-btn">Last</a>
+            {% else %}
+            <span class="page-btn disabled" aria-disabled="true">Next</span>
+            <span class="page-btn disabled" aria-disabled="true">Last</span>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

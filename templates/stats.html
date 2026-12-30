@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<head>
+    <title>Statistics</title>
+    <link rel="stylesheet" href="{{url_for ('static',filename='stats.css')}}">
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <h1 class="un">
+                <a class="lblink" target="_blank" rel="noopener noreferrer" href="https://letterboxd.com/ralyken/">{{username}}</a>
+            </h1>
+            <h1 class="title">{{title}}</h1>
+            <h1 class="homelink"><a class="home" href="http://127.0.0.1:5000/">HomePage</a></h1>
+        </div>
+        <div class="main">
+            <div class="first">
+                <div class="first1">
+                    <h3>Total Runtime</h3>
+                    <h1>{{total_rt}}</h1>
+                    <h3>Average Runtime</h3>
+                    <h1>{{avg_rt}}</h1>
+                </div>
+                <div class="first2">
+                    <h1 style="color: lightblue;">Number of Movies</h1>
+                    <h1 style="font-size: 80px; margin: 0px;">{{n_movies}}</h1>
+                </div>
+                <div class="first3">
+                    <div class="first31">
+                        <h3>Liked</h3>
+                        <h1>{{nliked}}</h1>
+                        <h3>Rated</h3>
+                        <h1>{{nrated}}</h1>
+                    </div>
+                    <div class="first32">
+                        <h3 style="margin: 0px;">Average Self Rating</h3>
+                        <h1>{{avg_self_rating}}</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="second">
+                <div class="second1">
+                    <div class="second1up">
+                        <div class="second1up1">
+                            <h3>Longest Movie</h3>
+                            <h1>{{highest_rt_name}}</h1>
+                        </div>
+                        <div class="second1up2">
+                            <h3>Shortest Movie</h3>
+                            <h1>{{lowest_rt_name}}</h1>
+                        </div>
+                    </div>
+                    <div class="second1down">
+                        <div class="second1down1">
+                            <h1>{{highest_rt}}</h1>
+                        </div>
+                        <div class="second1down2">
+                            <h1>{{lowest_rt}}</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="second2">
+                    <h3>Most Watched Director</h3>
+                    <h1>{{top_dir}}</h1>
+                    <h2>{{n_top_dir}} Movies</h2>
+                </div>
+                <div class="second3">
+                    <div class="second31">
+                        <h3>Top Genre</h3>
+                        <h1>{{top_genre}}</h1>
+                        <h2>{{n_top_genre}} Movies</h2>
+                    </div>
+                    <div class="second32">
+                        <h3>Top Studio</h3>
+                        <h1>{{top_studio}}</h1>
+                        <h2>{{n_top_studio}} Movies</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="third">
+                <div class="third1">
+                    <h3>Hightest Average Rating</h3>
+                    <h1>{{h_avgr_name}}</h1>
+                    <h2>{{h_avgr}}</h2>
+                </div>
+                <div class="third2">
+                    <h3>Most Watches</h3>
+                    <h1>{{h_watches_name}}</h1>
+                    <h2>{{"{:,}".format(h_watches)}}</h2>
+                </div>
+                <div class="third3">
+                    <h3>Most Likes</h3>
+                    <h1>{{h_likes_name}}</h1>
+                    <h2>{{"{:,}".format(h_likes)}}</h2>
+                </div>
+            </div>
+            <div class="fourth">
+                <div class="fourth1">
+                    <h3>Lowest Average Rating</h3>
+                    <h1>{{l_avgr_name}}</h1>
+                    <h2>{{l_avgr}}</h2>
+                </div>
+                <div class="fourth2">
+                    <h3>Least Watches</h3>
+                    <h1>{{l_watches_name}}</h1>
+                    <h2>{{"{:,}".format(l_watches)}}</h2>
+                </div>
+                <div class="fourth3">
+                    <h3>Least Likes</h3>
+                    <h1>{{l_likes_name}}</h1>
+                    <h2>{{"{:,}".format(l_likes)}}</h2>
+                </div>
+            </div>
+            <div class="fifth">
+                <div class="fifth1">
+                    <h3>Most Number of Ratings</h3>
+                    <h1>{{h_nratings_name}}</h1>
+                    <h2>{{"{:,}".format(h_nratings)}}</h2>
+                </div>
+                <div class="fifth2">
+                    <h3>Least Number of Ratings</h3>
+                    <h1>{{l_nratings_name}}</h1>
+                    <h2>{{"{:,}".format(l_nratings)}}</h2>
+                </div>
+                <div class="fifth3">
+                    <h3>Most Number of Five Star Ratings</h3>
+                    <h1>{{h_fives_name}}</h1>
+                    <h2>{{"{:,}".format(h_fives)}}</h2>
+                </div>
+                <div class="fifth4">
+                    <h3>Least Number of Five Star Ratings</h3>
+                    <h1>{{l_fives_name}}</h1>
+                    <h2>{{"{:,}".format(l_fives)}}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

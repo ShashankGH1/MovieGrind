@@ -1,0 +1,5 @@
+pie charts
+movie recommendation
+user comparison
+exportable report
+search

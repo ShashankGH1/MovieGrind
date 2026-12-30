@@ -1,0 +1,67 @@
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='chat.css') }}">
+</head>
+<button id="chat-open">Ask AI</button>
+<aside id="chat" hidden>
+    <header>Ask MovieGrind <button id="chat-reset">Clear</button> <button id="chat-close">✕</button></header>
+    <div id="log"></div>
+    <div id="chips"><button>Who is my top director?</button><button>How many hours have I watched?</button></div>
+    <form id="chat-form"><input id="q" maxlength="500" placeholder="Ask about your movies" autocomplete="off"><button>Send</button></form>
+</aside>
+
+<script>
+    (() => {
+        const $ = id => document.getElementById(id);
+        let history = JSON.parse(sessionStorage.getItem("chat") || "[]");
+            function addInfo(box, info) {
+            if (!info) return;
+            const small = document.createElement("div");
+            small.className = "info";
+            small.textContent = info;
+            box.append(small);
+        }
+        function draw(text, who, info) {
+            const d = document.createElement("div");
+            d.className = "msg " + who;
+            d.textContent = text;
+            addInfo(d, info);
+            $("log").append(d);
+            d.scrollIntoView();
+            return d;
+        }
+        function save(text, who, info) {
+            history.push([text, who, info]);
+            sessionStorage.setItem("chat", JSON.stringify(history));
+        }
+        history.forEach(([t, w, i]) => draw(t, w, i));
+
+        async function ask(text) {
+            draw(text, "me"); save(text, "me");
+            const wait = draw("Thinking...", "bot");
+            try {
+            const r = await fetch("/api/chat", {method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({message: text})});
+            const {reply, info} = await r.json();
+            wait.textContent = reply;
+            addInfo(wait, info);
+            wait.scrollIntoView(false);
+            save(reply, "bot", info);
+            } catch { wait.textContent = "Couldn't reach the server. Try again."; }
+        }
+
+        $("chat-open").onclick = () => { $("chat").hidden = false; $("q").focus(); };
+        $("chat-close").onclick = () => $("chat").hidden = true;
+        $("chat-form").onsubmit = e => {
+            e.preventDefault();
+            const t = $("q").value.trim();
+            if (t) { $("q").value = ""; ask(t); }
+        };
+        $("chips").onclick = e => { if (e.target.tagName === "BUTTON") ask(e.target.textContent); };
+        $("chat-reset").onclick = async () => {
+            await fetch("/api/chat/reset", {method: "POST"});
+            history = []; sessionStorage.removeItem("chat"); $("log").replaceChildren();
+        };
+    })();
+</script>

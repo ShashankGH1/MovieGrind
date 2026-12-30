@@ -1,0 +1,65 @@
+body{
+    background-color: #1a1a1a;
+    margin-left: 50px;
+    margin-right: 50px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+h3{
+    color: lightblue;
+}
+.navbar{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    width: 100%;
+    border: 1px solid white;
+}
+.navbar .un{
+    text-align: center;
+    font-size: 50px;
+    color: lightblue;
+}
+.navbar .title{
+    text-align: center;
+    font-size: 50px;
+    color: white;
+}
+.navbar .homelink{
+    text-align: center;
+}
+.home{
+    text-decoration: none;
+    color: white;
+}
+.lblink{
+    text-decoration: none;
+    color: cyan;
+}
+.first,.second,.third,.fourth{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    text-align: center;
+    color: white;
+    margin-bottom: 20px;
+}
+.first3,
+.second .second1up,
+.second .second1down,
+.second .second3{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+.first3 .first32,
+.second .second2,
+.second .second3 .second31,
+.second .second3 .second32{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.fifth{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    color: white;
+    text-align: center;
+}

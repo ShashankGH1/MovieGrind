@@ -1,0 +1,47 @@
+<button id="refresh-btn" onclick="triggerRefresh()">Refresh Data</button>
+<span id="refresh-status"></span>
+
+<script>
+async function triggerRefresh() {
+  const btn = document.getElementById("refresh-btn");
+  const statusEl = document.getElementById("refresh-status");
+
+  btn.disabled = true;
+  statusEl.textContent = "Step 1/2: Scraping Letterboxd (~2 mins)...";
+
+  const res = await fetch("/api/refresh", { method: "POST" });
+  if (res.status === 202 || res.status === 409) {
+    pollStatus();
+  } else {
+    statusEl.textContent = "Failed to start refresh.";
+    btn.disabled = false;
+  }
+}
+
+function pollStatus() {
+  const btn = document.getElementById("refresh-btn");
+  const statusEl = document.getElementById("refresh-status");
+
+  const interval = setInterval(async () => {
+    const res = await fetch("/api/refresh/status");
+    const data = await res.json();
+
+    if (data.status === "scraping") {
+      statusEl.textContent = "Step 1/2: Scraping Letterboxd (~2 mins)...";
+    } else if (data.status === "calculating_stats") {
+      statusEl.textContent = "Step 2/2: Calculating statistics...";
+    }
+
+    if (!data.running) {
+      clearInterval(interval);
+      btn.disabled = false;
+      if (data.status === "success") {
+        statusEl.textContent = "Done! Reloading...";
+        window.location.reload();
+      } else {
+        statusEl.textContent = "Error: " + (data.error || "Refresh failed");
+      }
+    }
+  }, 3000);
+}
+</script>

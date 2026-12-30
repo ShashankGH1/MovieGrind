@@ -1,0 +1,5 @@
+.env
+moviesenv/
+__pycache__/
+.ipynb_checkpoints/
+iframe_figures/

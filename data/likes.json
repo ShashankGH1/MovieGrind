@@ -1,0 +1,397 @@
+[
+    {
+        "Name": "Puss in Boots: The Last Wish",
+        "Year": 2022,
+        "Directors": [
+            "Joel Crawford"
+        ],
+        "Synopsis": "Say hola to his little friends.",
+        "Description": "Puss in Boots discovers that his passion for adventure has taken its toll: He has burned through eight of his nine lives, leaving him with only one life left. Puss sets out on an epic journey to find the mythical Last Wish and restore his nine lives.",
+        "Language": "English",
+        "Runtime": 103,
+        "SelfRating": "Not Rated",
+        "Liked": "Yes",
+        "Studios": [
+            "DreamWorks Animation"
+        ],
+        "Countries": [
+            "USA"
+        ],
+        "Genres": [
+            "Animation",
+            "Family",
+            "Fantasy",
+            "Comedy",
+            "Adventure"
+        ],
+        "AvgRating": 4.13,
+        "nRatings": 2085281,
+        "FiveStars": 539178,
+        "Watches": 2848286,
+        "Likes": 994444,
+        "Link": "https://letterboxd.com/film/puss-in-boots-the-last-wish/"
+    },
+    {
+        "Name": "The Wolf of Wall Street",
+        "Year": 2013,
+        "Directors": [
+            "Martin Scorsese"
+        ],
+        "Synopsis": "Earn. Spend. Party.",
+        "Description": "A New York stockbroker refuses to cooperate in a large securities fraud case involving corruption on Wall Street, corporate banking world and mob infiltration. Based on Jordan Belfort's autobiography.",
+        "Language": "English",
+        "Runtime": 180,
+        "SelfRating": "Not Rated",
+        "Liked": "Yes",
+        "Studios": [
+            "Red Granite Pictures",
+            "Appian Way",
+            "Sikelia Productions",
+            "EMJAG Productions"
+        ],
+        "Countries": [
+            "USA"
+        ],
+        "Genres": [
+            "Comedy",
+            "Drama",
+            "Crime"
+        ],
+        "AvgRating": 4.0,
+        "nRatings": 4650205,
+        "FiveStars": 1052397,
+        "Watches": 6752695,
+        "Likes": 2253952,
+        "Link": "https://letterboxd.com/film/the-wolf-of-wall-street/"
+    },
+    {
+        "Name": "Spider-Man: Into the Spider-Verse",
+        "Year": 2018,
+        "Directors": [
+            "Bob Persichetti",
+            "Peter Ramsey"
+        ],
+        "Synopsis": "Enter a universe where more than one wears the mask.",
+        "Description": "Struggling to find his place in the world while juggling school and family, Brooklyn teenager Miles Morales is unexpectedly bitten by a radioactive spider and develops unfathomable powers just like the one and only Spider-Man. While wrestling with the implications of his new abilities, Miles discovers a super collider created by the madman Wilson \"Kingpin\" Fisk, causing others from across the Spider-Verse to be inadvertently transported to his dimension.",
+        "Language": "English",
+        "Runtime": 117,
+        "SelfRating": "Not Rated",
+        "Liked": "Yes",
+        "Studios": [
+            "Columbia Pictures",
+            "Lord Miller",
+            "Pascal Pictures",
+            "Sony Pictures Animation",
+            "Arad Productions",
+            "Marvel Entertainment"
+        ],
+        "Countries": [
+            "USA"
+        ],
+        "Genres": [
+            "Adventure",
+            "Animation",
+            "Action",
+            "Science Fiction"
+        ],
+        "AvgRating": 4.39,
+        "nRatings": 5327311,
+        "FiveStars": 2298378,
+        "Watches": 7319436,
+        "Likes": 3488211,
+        "Link": "https://letterboxd.com/film/spider-man-into-the-spider-verse/"
+    },
+    {
+        "Name": "The Peanuts Movie",
+        "Year": 2015,
+        "Directors": [
+            "Steve Martino"
+        ],
+        "Synopsis": "Dream big.",
+        "Description": "Snoopy embarks upon his greatest mission as he and his team take to the skies to pursue their arch-nemesis, while his best pal Charlie Brown begins his own epic quest.",
+        "Language": "English",
+        "Runtime": 88,
+        "SelfRating": "Not Rated",
+        "Liked": "Yes",
+        "Studios": [
+            "Blue Sky Studios",
+            "20th Century Fox Animation",
+            "20th Century Fox",
+            "Feigco Entertainment",
+            "Peanuts Worldwide"
+        ],
+        "Countries": [
+            "USA"
+        ],
+        "Genres": [
+            "Family",
+            "Animation",
+            "Comedy"
+        ],
+        "AvgRating": 3.72,
+        "nRatings": 181112,
+        "FiveStars": 33008,
+        "Watches": 284245,
+        "Likes": 81145,
+        "Link": "https://letterboxd.com/film/the-peanuts-movie/"
+    },
+    {
+        "Name": "Interstellar",
+        "Year": 2014,
+        "Directors": [
+            "Christopher Nolan"
+        ],
+        "Synopsis": "Mankind was born on Earth. It was never meant to die here.",
+        "Description": "The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.",
+        "Language": "English",
+        "Runtime": 169,
+        "SelfRating": "Not Rated",
+        "Liked": "Yes",
+        "Studios": [
+            "Legendary Pictures",
+            "Syncopy",
+            "Lynda Obst Productions"
+        ],
+        "Countries": [
+            "UK",
+            "USA"
+        ],
+        "Genres": [
+            "Science Fiction",
+            "Drama",
+            "Adventure"
+        ],
+        "AvgRating": 4.46,
+        "nRatings": 6919569,
+        "FiveStars": 3684402,
+        "Watches": 9040154,
+        "Likes": 4519424,
+        "Link": "https://letterboxd.com/film/interstellar/"
+    },
+    {
+        "Name": "The Social Network",
+        "Year": 2010,
+        "Directors": [
+            "David Fincher"
+        ],
+        "Synopsis": "You don't get to 500 million friends without making a few enemies.",
+        "Description": "In 2003, Harvard undergrad and computer programmer Mark Zuckerberg begins work on a new concept that eventually turns into the global social network known as Facebook. Six years later, Mark is one of the youngest billionaires ever, but his unprecedented success leads to both personal and legal complications when he ends up on the receiving end of two lawsuits, one involving his former friend.",
+        "Language": "English",
+        "Runtime": 121,
+        "SelfRating": "Not Rated",
+        "Liked": "Yes",
+        "Studios": [
+            "Columbia Pictures",
+            "Relativity Media",
+            "Scott Rudin Productions",
+            "Michael De Luca Productions",
+            "Trigger Street Productions"
+        ],
+        "Countries": [
+            "USA"
+        ],
+        "Genres": [
+            "Drama"
+        ],
+        "AvgRating": 3.92,
+        "nRatings": 3020076,
+        "FiveStars": 526458,
+        "Watches": 4588153,
+        "Likes": 1325380,
+        "Link": "https://letterboxd.com/film/the-social-network/"
+    },
+    {
+        "Name": "Zombieland",
+        "Year": 2009,
+        "Directors": [
+            "Ruben Fleischer"
+        ],
+        "Synopsis": "Nut up or shut up.",
+        "Description": "Columbus has made a habit of running from what scares him. Tallahassee doesn't have fears. If he did, he'd kick their ever-living ass. In a world overrun by zombies, these two are perfectly evolved survivors. But now, they're about to stare down the most terrifying prospect of all: each other.",
+        "Language": "English",
+        "Runtime": 88,
+        "SelfRating": "Not Rated",
+        "Liked": "Yes",
+        "Studios": [
+            "Columbia Pictures",
+            "Relativity Media",
+            "Pariah"
+        ],
+        "Countries": [
+            "USA"
+        ],
+        "Genres": [
+            "Comedy",
+            "Horror"
+        ],
+        "AvgRating": 3.52,
+        "nRatings": 1339984,
+        "FiveStars": 115369,
+        "Watches": 2258002,
+        "Likes": 523927,
+        "Link": "https://letterboxd.com/film/zombieland/"
+    },
+    {
+        "Name": "World War Z",
+        "Year": 2013,
+        "Directors": [
+            "Marc Forster"
+        ],
+        "Synopsis": "There will come a day when the world we know will end.",
+        "Description": "Life for former United Nations investigator Gerry Lane and his family seems content. Suddenly, the world is plagued by a mysterious infection turning whole human populations into rampaging mindless zombies. After barely escaping the chaos, Lane is persuaded to go on a mission to investigate this disease. What follows is a perilous trek around the world where Lane must brave horrific dangers and long odds to find answers before human civilization falls.",
+        "Language": "English",
+        "Runtime": 116,
+        "SelfRating": "Not Rated",
+        "Liked": "Yes",
+        "Studios": [
+            "GK Films",
+            "Paramount Pictures",
+            "Hemisphere Media Capital",
+            "2DUX\u00b2",
+            "Skydance Media",
+            "Plan B Entertainment"
+        ],
+        "Countries": [
+            "USA"
+        ],
+        "Genres": [
+            "Action",
+            "Science Fiction",
+            "Horror"
+        ],
+        "AvgRating": 3.25,
+        "nRatings": 1205134,
+        "FiveStars": 87921,
+        "Watches": 1940082,
+        "Likes": 317623,
+        "Link": "https://letterboxd.com/film/world-war-z/"
+    },
+    {
+        "Name": "The Big Sick",
+        "Year": 2017,
+        "Directors": [
+            "Michael Showalter"
+        ],
+        "Synopsis": "An awkward true story.",
+        "Description": "Pakistan-born comedian Kumail Nanjiani and grad student Emily Gardner fall in love but struggle as their cultures clash. When Emily contracts a mysterious illness, Kumail finds himself forced to face her feisty parents, his family's expectations, and his true feelings.",
+        "Language": "English",
+        "Runtime": 120,
+        "SelfRating": 5.0,
+        "Liked": "Yes",
+        "Studios": [
+            "FilmNation Entertainment",
+            "Apatow Productions",
+            "Story Ink"
+        ],
+        "Countries": [
+            "USA"
+        ],
+        "Genres": [
+            "Comedy",
+            "Romance",
+            "Drama"
+        ],
+        "AvgRating": 3.76,
+        "nRatings": 278116,
+        "FiveStars": 21532,
+        "Watches": 444106,
+        "Likes": 106041,
+        "Link": "https://letterboxd.com/film/the-big-sick/"
+    },
+    {
+        "Name": "The Big Short",
+        "Year": 2015,
+        "Directors": [
+            "Adam McKay"
+        ],
+        "Synopsis": "This is a true story.",
+        "Description": "In 2008, Wall Street outsider Michael Burry discovers that the U.S. housing market is on the verge of collapse due to widespread defaults on subprime mortgages, causing him to bet against the housing market by throwing more than $1 billion of his investors' money into credit default swaps. His actions attract the attention of banker Jared Vennett, hedge-fund specialist Mark Baum, and other greedy opportunists. Together, these men make a fortune by taking full advantage of the impending economic collapse in America.",
+        "Language": "English",
+        "Runtime": 131,
+        "SelfRating": 5.0,
+        "Liked": "Yes",
+        "Studios": [
+            "Paramount Pictures",
+            "Regency Enterprises",
+            "Plan B Entertainment"
+        ],
+        "Countries": [
+            "USA"
+        ],
+        "Genres": [
+            "Drama",
+            "Comedy"
+        ],
+        "AvgRating": 3.86,
+        "nRatings": 1237055,
+        "FiveStars": 139288,
+        "Watches": 1804116,
+        "Likes": 443519,
+        "Link": "https://letterboxd.com/film/the-big-short/"
+    },
+    {
+        "Name": "Manchester by the Sea",
+        "Year": 2016,
+        "Directors": [
+            "Kenneth Lonergan"
+        ],
+        "Synopsis": "I can't beat it.",
+        "Description": "After his older brother passes away, Lee Chandler is forced to return home to care for his 16-year-old nephew. There he is compelled to deal with a tragic past that separated him from his family and the community where he was born and raised.",
+        "Language": "English",
+        "Runtime": 138,
+        "SelfRating": 5.0,
+        "Liked": "Yes",
+        "Studios": [
+            "Pearl Street Films",
+            "K Period Media",
+            "B Story",
+            "The Affleck/Middleton Project",
+            "The Media Farm",
+            "Big Indie Pictures"
+        ],
+        "Countries": [
+            "USA"
+        ],
+        "Genres": [
+            "Drama"
+        ],
+        "AvgRating": 4.14,
+        "nRatings": 1261003,
+        "FiveStars": 285827,
+        "Watches": 1653699,
+        "Likes": 543831,
+        "Link": "https://letterboxd.com/film/manchester-by-the-sea/"
+    },
+    {
+        "Name": "The Curious Case of Benjamin Button",
+        "Year": 2008,
+        "Directors": [
+            "David Fincher"
+        ],
+        "Synopsis": "Life isn't measured in minutes, but in moments.",
+        "Description": "Born under unusual circumstances, Benjamin Button springs into being as an elderly man in a New Orleans nursing home and ages in reverse. Twelve years after his birth, he meets Daisy, a child who flits in and out of his life as she grows up to be a dancer. Though he has all sorts of unusual adventures over the course of his life, it is his relationship with Daisy, and the hope that they will come together at the right time, that drives Benjamin forward.",
+        "Language": "English",
+        "Runtime": 166,
+        "SelfRating": 5.0,
+        "Liked": "Yes",
+        "Studios": [
+            "Paramount Pictures",
+            "Warner Bros. Pictures",
+            "The Kennedy/Marshall Company"
+        ],
+        "Countries": [
+            "USA"
+        ],
+        "Genres": [
+            "Drama",
+            "Romance",
+            "Fantasy"
+        ],
+        "AvgRating": 3.71,
+        "nRatings": 1176720,
+        "FiveStars": 171436,
+        "Watches": 1999258,
+        "Likes": 422759,
+        "Link": "https://letterboxd.com/film/the-curious-case-of-benjamin-button/"
+    }
+]
