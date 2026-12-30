@@ -11,7 +11,7 @@
                 <a class="lblink" target="_blank" rel="noopener noreferrer" href="https://letterboxd.com/ralyken/">{{username}}</a>
             </h1>
             <h1 class="title">{{title}}</h1>
-            <h1 class="homelink"><a class="home" href="http://127.0.0.1:5000/">HomePage</a></h1>
+            <h1 class="homelink"><a class="home" href="{{url_for('home_page')}}">HomePage</a></h1>
         </div>
         <div class="data">
             {% for m in df %}

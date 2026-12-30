@@ -17,12 +17,12 @@
         <div class="linktable">
             <table>
                 <tr>
-                    <td><a class="cell-link" href="http://127.0.0.1:5000/list">Complete List</a></td>
-                    <td><a class="cell-link" href="http://127.0.0.1:5000/stats">All Statistics</a></td>
+                    <td><a class="cell-link" href="{{url_for('list_page')}}/list">Complete List</a></td>
+                    <td><a class="cell-link" href="{{url_for('stats_page')}}/stats">All Statistics</a></td>
                 </tr>
                 <tr>
-                    <td><a class="cell-link" href="http://127.0.0.1:5000/favourites">Favourite Movies</a></td>
-                    <td><a class="cell-link" href="http://127.0.0.1:5000/likes">Liked Movies</a></td>
+                    <td><a class="cell-link" href="{{url_for('fav_page')}}">Favourite Movies</a></td>
+                    <td><a class="cell-link" href="{{url_for('likes_page')}}">Liked Movies</a></td>
                 </tr>
             </table>
         </div>
