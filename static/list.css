@@ -9,7 +9,8 @@ body{
     grid-template-columns: 1fr 1fr 1fr;
     align-items: center;
     width: 100%;
-    border: 1px solid white;
+    border: 5px solid teal;
+    border-radius: 20px;
 }
 .navbar .un{
     text-align: center;
@@ -169,4 +170,8 @@ body{
     color: green;
     border-radius: 5px;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.search-btn:hover{
+    cursor: pointer;
+    background-color: lightgrey;
 }

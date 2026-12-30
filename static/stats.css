@@ -12,7 +12,8 @@ h3{
     grid-template-columns: 1fr 1fr 1fr;
     align-items: center;
     width: 100%;
-    border: 1px solid white;
+    border: 5px solid teal;
+    border-radius: 20px;
 }
 .navbar .un{
     text-align: center;

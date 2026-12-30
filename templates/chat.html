@@ -3,11 +3,15 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='chat.css') }}">
 </head>
 <!-- <button id="chat-open">Ask AI</button> -->
-<aside id="chat" hidden>
-    <header>Ask MovieGrind <button id="chat-reset">Clear</button> <button id="chat-close">✕</button></header>
+<aside id="chat">
+    <div id="headingbox">
+        <button id="chat-reset">Clear</button>
+        <p>Ask MovieGrind</p>
+        <button id="chat-close">X</button>
+    </div>
     <div id="log"></div>
-    <div id="chips"><button>Who is my top director?</button><button>How many hours have I watched?</button></div>
-    <form id="chat-form"><input id="q" maxlength="500" placeholder="Ask about your movies" autocomplete="off"><button>Send</button></form>
+    <div id="chips"><button id="example">Who is my top director?</button><button id="example">How many hours have I watched?</button></div>
+    <form id="chat-form"><input id="q" maxlength="500" placeholder="Ask about your movies" autocomplete="off"><button id="send">Send</button></form>
 </aside>
 
 <script>
@@ -51,8 +55,8 @@
             } catch { wait.textContent = "Couldn't reach the server. Try again."; }
         }
 
-        $("chat-open").onclick = () => { $("chat").hidden = false; $("q").focus(); };
-        $("chat-close").onclick = () => $("chat").hidden = true;
+        $("chat-open").onclick = () => { $("chat").classList.add("open"); $("q").focus(); };
+        $("chat-close").onclick = () => $("chat").classList.remove("open");
         $("chat-form").onsubmit = e => {
             e.preventDefault();
             const t = $("q").value.trim();
