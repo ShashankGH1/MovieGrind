@@ -173,12 +173,6 @@
         "max_rating":4.24,
         "number_of_movies":17
     },
-    "2026":{
-        "min_rating":2.77,
-        "mean_rating":3.6142857143,
-        "max_rating":4.31,
-        "number_of_movies":7
-    },
     "2005":{
         "min_rating":2.78,
         "mean_rating":3.6033333333,
@@ -208,6 +202,12 @@
         "mean_rating":3.56,
         "max_rating":3.56,
         "number_of_movies":1
+    },
+    "2026":{
+        "min_rating":2.76,
+        "mean_rating":3.5575,
+        "max_rating":4.31,
+        "number_of_movies":8
     },
     "1997":{
         "min_rating":2.23,

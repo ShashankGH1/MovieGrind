@@ -2,50 +2,76 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="{{ url_for('static', filename='refresh.css') }}">
 </head>
-<button id="refresh-btn" onclick="triggerRefresh()">Refresh Data</button>
-<span id="refresh-status"></span>
+<div id="refresh">
+    <input id="refresh-user" maxlength="30" placeholder="{{ loaded_username }}" aria-label="Letterboxd username" autocomplete="off">
+    <button id="refresh-btn" onclick="triggerRefresh()">Refresh Data</button>
+    <span id="refresh-status" role="status"></span>
+    <small id="refresh-time"></small>
+</div>
 
 <script>
-  async function triggerRefresh() {
-    const btn = document.getElementById("refresh-btn");
-    const statusEl = document.getElementById("refresh-status");
+    async function triggerRefresh() {
+        const btn = document.getElementById("refresh-btn");
+        const statusEl = document.getElementById("refresh-status");
+        const username = document.getElementById("refresh-user").value.trim();
 
-    btn.disabled = true;
-    statusEl.textContent = "Step 1/2: Scraping Letterboxd (~2 mins)...";
-
-    const res = await fetch("/api/refresh", { method: "POST" });
-    if (res.status === 202 || res.status === 409) {
-      pollStatus();
-    } else {
-      statusEl.textContent = "Failed to start refresh.";
-      btn.disabled = false;
-    }
-  }
-
-  function pollStatus() {
-    const btn = document.getElementById("refresh-btn");
-    const statusEl = document.getElementById("refresh-status");
-
-    const interval = setInterval(async () => {
-      const res = await fetch("/api/refresh/status");
-      const data = await res.json();
-
-      if (data.status === "scraping") {
+        btn.disabled = true;
         statusEl.textContent = "Step 1/2: Scraping Letterboxd (~2 mins)...";
-      } else if (data.status === "calculating_stats") {
-        statusEl.textContent = "Step 2/2: Calculating statistics...";
-      }
 
-      if (!data.running) {
-        clearInterval(interval);
-        btn.disabled = false;
-        if (data.status === "success") {
-          statusEl.textContent = "Done! Reloading...";
-          window.location.reload();
-        } else {
-          statusEl.textContent = "Error: " + (data.error || "Refresh failed");
+        try {
+          const res = await fetch("/api/refresh", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username })
+          });
+          if (res.status === 202) {
+            pollStatus();
+          } else {
+            const data = await res.json();
+            statusEl.textContent = data.message || "Failed to start refresh.";
+            btn.disabled = false;
+          }
+        } catch {
+          statusEl.textContent = "Failed to start refresh.";
+          btn.disabled = false;
         }
       }
-    }, 3000);
-  }
+
+      function pollStatus() {
+        const btn = document.getElementById("refresh-btn");
+        const statusEl = document.getElementById("refresh-status");
+
+        const interval = setInterval(async () => {
+          const res = await fetch("/api/refresh/status");
+          const data = await res.json();
+
+          if (data.status === "scraping") {
+            statusEl.textContent = "Step 1/2: Scraping Letterboxd (~2 mins)...";
+          } else if (data.status === "calculating_stats") {
+            statusEl.textContent = "Step 2/2: Calculating statistics...";
+          }
+
+          if (!data.running) {
+            clearInterval(interval);
+            btn.disabled = false;
+            if (data.status === "success") {
+              statusEl.textContent = "Done! Reloading...";
+              window.location.reload();
+            } else {
+              statusEl.textContent = "Error: " + (data.error || "Refresh failed");
+            }
+          }
+        }, 3000);
+      }
+
+      document.getElementById("refresh-user").addEventListener("keydown", e => {
+        if (e.key === "Enter" && !document.getElementById("refresh-btn").disabled) triggerRefresh();
+      });
+
+      fetch("/api/refresh/status").then(r => r.json()).then(data => {
+        if (data.data_time) {
+          document.getElementById("refresh-time").textContent =
+            "Last refreshed: " + new Date(data.data_time * 1000).toLocaleString();
+        }
+    });
 </script>

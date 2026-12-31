@@ -13,6 +13,7 @@ import os
 import secrets
 import uuid
 from pathlib import Path
+import re
 
 DATA = Path(__file__).parent / "data"
 
@@ -46,8 +47,19 @@ SORTS = {                                # URL value -> (column, ascending)
     "Name":      ("Name", True),
     "Year":      ("Year", False),        # newest release first
     "AvgRating": ("AvgRating", False),   # highest first
-    "DateAdded": ("DateAdded", False),   # most recently added first
 }
+
+def current_username():
+    """Whose data is on disk right now."""
+    try:
+        with open(DATA / "stats.json", encoding="utf-8") as f:
+            return json.load(f).get("username", USERNAME)
+    except (OSError, ValueError):
+        return USERNAME
+
+@app.context_processor
+def inject_loaded_username():
+    return {"loaded_username": current_username()}
 
 def to_records(df):
     return df.astype(object).where(df.notna(), None).to_dict("records")
@@ -58,7 +70,7 @@ def home_page():
     return render_template(
         "home.html",
         title=title,
-        username=USERNAME
+        username=current_username()
     )
 
 @app.route("/list")
@@ -75,9 +87,10 @@ def list_page():
         key = DEFAULT_SORT
     col, asc = SORTS[key]
     order = request.args.get("order")
+    is_string = pd.api.types.is_string_dtype(df[col])
     if order not in ("asc", "desc"):
         order = "asc" if asc else "desc"
-    df = df.sort_values(col, ascending=(order=="asc"), na_position="last")
+    df = df.sort_values(col, ascending=(order=="asc"), na_position="last",key=(lambda s: s.str.lower()) if is_string else None)
 
     total_pages = max(1, math.ceil(len(df) / PER_PAGE))
     page = request.args.get("page", 1, type=int)
@@ -89,7 +102,7 @@ def list_page():
         "list.html",
         title=title,
         df=to_records(page_df),
-        username=USERNAME,
+        username=current_username(),
         page=page,
         total_pages=total_pages,
         sort=key,
@@ -114,7 +127,7 @@ def fav_page():
         "favourites.html",
         title=title,
         df=df_table,
-        username=USERNAME
+        username=current_username()
     )
 
 @app.route("/likes")
@@ -157,7 +170,8 @@ def reset_chat():
 
 @app.errorhandler(429)
 def too_many(e):
-    return jsonify(reply="Chat limit reached. Please try again later."), 429
+    return jsonify(reply="Chat limit reached. Please try again later.",
+                   message="Limit reached. Please try again later."), 429
 
 refresh_lock = Lock()
 refresh_state = {
@@ -187,6 +201,8 @@ def _run_refresh_pipeline(username):
             kernel_name="moviesenv"
         )
 
+        with chat_lock:
+            SESSIONS.clear() 
         refresh_state["status"] = "success"
         refresh_state["last_updated"] = time.strftime("%Y-%m-%d %H:%M:%S")
     except Exception as e:
@@ -198,7 +214,13 @@ def _run_refresh_pipeline(username):
         refresh_lock.release()
 
 @app.post("/api/refresh")
+@limiter.limit("5 per hour")
 def start_refresh():
+    data = request.get_json(silent=True) or {}
+    target_user = str(data.get("username") or "").strip() or USERNAME
+    if not re.fullmatch(r"[A-Za-z0-9_]{1,30}", target_user):
+        return jsonify(message="Invalid Letterboxd username."), 400
+    
     if not refresh_lock.acquire(blocking=False):
         return jsonify(message="Refresh already in progress."), 409
 
@@ -216,7 +238,9 @@ def start_refresh():
 
 @app.get("/api/refresh/status")
 def get_refresh_status():
-    return jsonify(refresh_state)
+    stats_file = DATA / "stats.json"
+    data_time = stats_file.stat().st_mtime if stats_file.exists() else None
+    return jsonify({**refresh_state, "data_time": data_time})
 
 if __name__ == "__main__":
     app.run(debug=True)

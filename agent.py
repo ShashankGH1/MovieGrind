@@ -65,6 +65,7 @@ def _build_system_prompt() -> str:
 - Call get_summary_stats('overview' | 'tops' | 'extremes' | 'favourites' | 'likes') for totals, top items, records, favourites, or likes.
 - Call group_stats for counts, hours, averages, or rankings by director, genre, country, studio, year, or language (pass optional filters like genre/year_from/year_to to narrow movies before grouping; use query only to look up a specific group_by value; use ascending=True for least/fewest/lowest).
 - Call search_movies to filter, list, or check if any matching movies exist.
+- Call search_movies at most twice per question. If more movies match than you received, list those and say how many are left.
 - Call get_movie_details for one film's full info (include_description=True only for plot/synopsis).
 - If the data cannot answer a question, say so plainly.
 - If a question refers to missing context (like "those", "them", or "that movie") and it is not in the conversation history, ask the user to clarify immediately without calling any tools.

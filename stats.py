@@ -15,6 +15,7 @@ SORTABLE_COLS = {
     "Watches", "Likes", "nRatings", "FiveStars",
 }
 MAX_LIMIT = 25
+SEARCH_LIMIT = 50
 
 
 def _has(series: pd.Series, value: str) -> pd.Series:
@@ -55,6 +56,9 @@ def _filter_df(
     min_avg_rating: float | None = None,
     max_avg_rating: float | None = None,
     liked: bool | None = None,
+    max_my_rating: float | None = None,
+    min_runtime: int | None = None,
+    max_runtime: int | None = None,
 ) -> pd.DataFrame:
     if name:
         df = df[df["Name"].str.contains(name, case=False, na=False, regex=False)]
@@ -85,6 +89,12 @@ def _filter_df(
         df = df[df["AvgRating"] <= max_avg_rating]
     if liked is not None:
         df = df[df["IsLiked"] == liked]
+    if max_my_rating is not None:
+        df = df[df["MyRating"] <= max_my_rating]
+    if min_runtime is not None:
+        df = df[df["Runtime"] >= min_runtime]
+    if max_runtime is not None:
+        df = df[df["Runtime"] <= max_runtime]
     return df
 
 
@@ -120,15 +130,22 @@ def search_movies(
     min_avg_rating: float | None = None,
     max_avg_rating: float | None = None,
     liked: bool | None = None,
+    max_my_rating: float | None = None,
+    min_runtime: int | None = None,
+    max_runtime: int | None = None,
     sort_by: str = "AvgRating",
-    ascending: bool = False,
+    ascending: bool | None = None,
     limit: int = 5,
+    offset: int = 0,
 ) -> dict:
     """Filter and sort watched movies. All filters are optional and combined.
     genres: list of genres that must ALL match (e.g. ['Adventure', 'Fantasy']).
     min_avg_rating / max_avg_rating filter by community AvgRating (inclusive; for strictly above 4.0 use 4.01, for strictly below 4.0 use 3.99).
     sort_by: AvgRating, MyRating, Year, Runtime, Watches, Likes, nRatings, FiveStars, Name.
-    Returns total_matches and up to 25 slim movie records."""
+    max_my_rating, min_runtime, max_runtime (minutes) are inclusive.
+    offset skips results, for 'show more'.
+    Returns total_matches, totals over all matches, and up to 50 slim movie records.
+    To list all matches, set limit=50."""
     df = _filter_df(
         movies,
         name=name,
@@ -143,18 +160,29 @@ def search_movies(
         min_avg_rating=min_avg_rating,
         max_avg_rating=max_avg_rating,
         liked=liked,
+        max_my_rating=max_my_rating,
+        min_runtime=min_runtime,
+        max_runtime=max_runtime,
     )
+    if sort_by not in SORTABLE_COLS:
+        return {"error": f"sort_by must be one of {sorted(SORTABLE_COLS)}"}
+    if ascending is None:
+        ascending = sort_by == "Name"
     if sort_by == "MyRating":
         df = df[df["MyRating"].notna()]
     if sort_by in SORTABLE_COLS:
         df = df.sort_values(sort_by, ascending=ascending, na_position="last")
 
-    limit = max(1, min(limit, MAX_LIMIT))
+    limit = max(1, min(int(limit), SEARCH_LIMIT))
+    offset = max(0, int(offset))
+    page = df.iloc[offset:offset + limit]
     cols = SLIM_COLS if sort_by in SLIM_COLS else SLIM_COLS + [sort_by]
     return {
         "total_matches": int(len(df)),
-        "showing": int(min(len(df), limit)),
-        "movies": _records(df.head(limit)[cols]),
+        "total_hours": round(float(df["Runtime"].sum()) / 60, 1),
+        "averages": json.loads(df[["Runtime", "MyRating", "AvgRating"]].mean().round(2).to_json()),
+        "showing": int(len(page)),
+        "movies": _records(page[cols]),
     }
 
 
@@ -190,6 +218,7 @@ def group_stats(
     metric: str = "count",
     ascending: bool = False,
     limit: int = 10,
+    min_count: int = 1,
     director: str | None = None,
     genres: list[str] | None = None,
     country: str | None = None,
@@ -201,8 +230,13 @@ def group_stats(
     min_avg_rating: float | None = None,
     max_avg_rating: float | None = None,
     liked: bool | None = None,
+    max_my_rating: float | None = None,
+    min_runtime: int | None = None,
+    max_runtime: int | None = None,
 ) -> dict:
     """Aggregate movies by director, genre, country, studio, year, or language.
+    min_count drops groups with fewer movies; use 3 when ranking by an average rating.
+    max_my_rating, min_runtime, max_runtime (minutes) are inclusive filters.
     Optional filters (director, genres, country, studio, language, year_from, year_to, min_my_rating, min_avg_rating, max_avg_rating, liked) narrow the movies BEFORE grouping.
     genres: list of genres that must ALL match (e.g. ['Romance', 'Comedy']).
     min_avg_rating / max_avg_rating filter by community AvgRating (inclusive; for strictly above 4.0 use 4.01, for strictly below 4.0 use 3.99).
@@ -222,6 +256,9 @@ def group_stats(
         min_avg_rating=min_avg_rating,
         max_avg_rating=max_avg_rating,
         liked=liked,
+        max_my_rating=max_my_rating,
+        min_runtime=min_runtime,
+        max_runtime=max_runtime,
     )
     if df.empty:
         return {"error": "No movies matched those filters."}
@@ -230,10 +267,13 @@ def group_stats(
     if group_by in LIST_COLS:
         key = LIST_COLS[group_by]
         df = df.explode(key)
+    elif group_by == "decade":
+        key = "Decade"
+        df = df.assign(Decade=df["Year"] // 10 * 10)
     elif group_by in ("year", "language"):
         key = group_by.capitalize()
     else:
-        return {"error": "group_by must be director, genre, country, studio, year, or language"}
+        return {"error": "group_by must be director, genre, country, studio, year, decade, or language"}
 
     if query:
         df = df[df[key].astype(str).str.contains(query, case=False, na=False, regex=False)]
@@ -253,6 +293,7 @@ def group_stats(
     if metric not in out.columns:
         return {"error": f"metric must be one of {list(out.columns)}"}
 
+    out = out[out["count"] >= min_count]
     out = out.dropna(subset=[metric]).sort_values(metric, ascending=ascending)
     total_groups = int(len(out))
     limit = max(1, min(limit, MAX_LIMIT))
